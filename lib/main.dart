@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:io';
-import 'package:video_player_win/video_player_win_plugin.dart';
+import 'package:fvp/fvp.dart' as fvp;
 import 'screens/tv_home.dart';
 
 void main() async {
   // Ensure Flutter engine is initialized
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Register video_player_win when on Windows
+  // Register fvp when on Windows to handle all IPTV stream formats
   if (Platform.isWindows) {
-    WindowsVideoPlayer.registerWith();
+    try {
+      fvp.registerWith(options: {
+        'platforms': ['windows'],
+      });
+      debugPrint("✅ Windows 全能视频解码核心 (FVP) 已强制物理注入成功！");
+    } catch (e) {
+      debugPrint("❌ Windows 播放器核心注入失败: $e");
+    }
   }
 
   // Configure TV landscape orientation and immersive full screen

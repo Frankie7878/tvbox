@@ -44,7 +44,7 @@ dependencies:
   network_info_plus: ^8.1.0
   device_info_plus: ^13.1.0
   punycoder: ^0.3.0
-  video_player_win: ^3.2.2
+  fvp: ^0.37.2
 
 dependency_overrides:
   video_player_android:
