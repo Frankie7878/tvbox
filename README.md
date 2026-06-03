@@ -1,16 +1,39 @@
-# tvbox
+# TVBox Flutter App (v2.7)
 
-A new Flutter project.
+A premium TV Box and Live IPTV Streaming application built with Flutter, designed for tablets, TVs, and Android devices.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Consolidated Channels**: Easily stream IPTV playlists directly on your device.
+- **Punycode/IDN Support**: Bug-free handling of subscriptions containing Unicode/Chinese domain names (e.g., `http://www.饭太硬.com/tv` and `http://tvbox.王二小放牛娃.top`).
+- **Dynamic Local Sync**: Synchronized playlist retrieval via integration with local IPTV-API servers (`http://192.168.1.19:9979/m3u`).
+- **Wake Lock Protection**: Keeps the screen awake during active video playback.
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Technical Details
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Version**: `2.7.0`
+- **SDK Requirements**: Flutter Dart SDK `^3.10.7`
+- **Key Dependencies**:
+  - `punycoder`: IDN domain encoding support
+  - `video_player`: Custom native Android player with ExoPlayer back-end
+  - `wakelock_plus`: Always-on display during streaming
+
+---
+
+## Build and Run
+
+To clean, build, and run the project locally:
+
+```bash
+flutter clean
+flutter pub get
+flutter run
+```
+
+To compile the release APK:
+
+```bash
+flutter build apk --release
+```
