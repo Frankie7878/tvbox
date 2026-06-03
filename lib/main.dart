@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'dart:io';
+import 'package:video_player_win/video_player_win.dart';
 import 'screens/tv_home.dart';
 
 void main() async {
   // Ensure Flutter engine is initialized
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Register video_player_win when on Windows
+  if (Platform.isWindows) {
+    VideoPlayerWin.registerWith();
+  }
 
   // Configure TV landscape orientation and immersive full screen
   await SystemChrome.setPreferredOrientations([
